@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduSphere – Student Management</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // Runs before first paint, so the saved colour theme and mode apply with no flash.
+      (function () {
+        var d = document.documentElement;
+        try {
+          if (localStorage.getItem('edusphere-theme') === 'dark') d.classList.add('dark');
+          d.setAttribute('data-palette', localStorage.getItem('edusphere-palette') === 'blue' ? 'blue' : 'purple');
+        } catch (e) { d.setAttribute('data-palette', 'purple'); }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

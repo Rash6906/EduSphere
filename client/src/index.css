@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   EduSphere design tokens
+   Two colour themes (purple = default, blue) x two modes (light, dark).
+   Everything in the app reads these variables, so a theme switch is instant.
+   ===================================================================== */
+:root {
+  /* purple · light */
+  --bg: #f1ecff;
+  --bg-glow-1: rgba(167, 139, 250, 0.38);
+  --bg-glow-2: rgba(244, 143, 205, 0.26);
+  --text: #1d1640;
+  --muted: #6f6a8d;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-strong: #ffffff;
+  --border: rgba(110, 80, 200, 0.14);
+  --shadow: 0 10px 30px -14px rgba(76, 44, 170, 0.28), 0 1px 2px rgba(76, 44, 170, 0.06);
+  --input: #ffffff;
+  --hover: rgba(106, 63, 217, 0.07);
+  --primary: #6a3fd9;
+  --primary-rgb: 106 63 217;
+  --primary-soft: rgba(106, 63, 217, 0.12);
+  --accent-rgb: 233 84 150;
+  --grad-from: #3f2396;
+  --grad-to: #7c52e6;
+  --hero-from: #e9dfff;
+  --hero-to: #fbeaff;
+  --on-primary: #ffffff;
+  /* four soft tints used by stat cards and quick actions */
+  --t1-rgb: 106 63 217;
+  --t2-rgb: 22 163 116;
+  --t3-rgb: 226 62 129;
+  --t4-rgb: 232 134 36;
+  color-scheme: light;
+}
+[data-palette='blue'] {
+  --bg: #eaf3ff;
+  --bg-glow-1: rgba(96, 165, 250, 0.38);
+  --bg-glow-2: rgba(45, 212, 191, 0.2);
+  --text: #0f1f3d;
+  --muted: #607090;
+  --border: rgba(30, 100, 210, 0.15);
+  --shadow: 0 10px 30px -14px rgba(18, 74, 170, 0.3), 0 1px 2px rgba(18, 74, 170, 0.06);
+  --hover: rgba(31, 111, 224, 0.07);
+  --primary: #1f6fe0;
+  --primary-rgb: 31 111 224;
+  --primary-soft: rgba(31, 111, 224, 0.12);
+  --accent-rgb: 14 165 200;
+  --grad-from: #0d3a8c;
+  --grad-to: #2477e6;
+  --hero-from: #dcecff;
+  --hero-to: #e4f8f5;
+  --t1-rgb: 31 111 224;
+  --t2-rgb: 14 150 126;
+  --t3-rgb: 79 98 232;
+  --t4-rgb: 8 145 196;
+}
+.dark {
+  --bg: #130f26;
+  --bg-glow-1: rgba(124, 82, 230, 0.28);
+  --bg-glow-2: rgba(226, 62, 129, 0.12);
+  --text: #ede9ff;
+  --muted: #a39dc4;
+  --card: rgba(30, 24, 58, 0.78);
+  --card-strong: #1e183a;
+  --border: rgba(167, 139, 250, 0.16);
+  --shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+  --input: #181330;
+  --hover: rgba(167, 139, 250, 0.1);
+  --primary: #a78bfa;
+  --primary-rgb: 167 139 250;
+  --primary-soft: rgba(167, 139, 250, 0.16);
+  --on-primary: #160f33;
+  --grad-from: #2a1670;
+  --grad-to: #5b34c9;
+  --hero-from: #2a2050;
+  --hero-to: #3a1f55;
+  --t1-rgb: 167 139 250;
+  --t2-rgb: 52 211 153;
+  --t3-rgb: 244 114 182;
+  --t4-rgb: 251 166 80;
+  color-scheme: dark;
+}
+.dark[data-palette='blue'] {
+  --bg: #0a1224;
+  --bg-glow-1: rgba(36, 119, 230, 0.26);
+  --bg-glow-2: rgba(20, 184, 166, 0.1);
+  --text: #e7efff;
+  --muted: #94a6c8;
+  --card: rgba(16, 29, 56, 0.78);
+  --card-strong: #101d38;
+  --border: rgba(96, 165, 250, 0.17);
+  --input: #0c162c;
+  --hover: rgba(96, 165, 250, 0.1);
+  --primary: #6aa8ff;
+  --primary-rgb: 106 168 255;
+  --primary-soft: rgba(106, 168, 255, 0.16);
+  --on-primary: #06132b;
+  --grad-from: #0a2a6b;
+  --grad-to: #1d5fc4;
+  --hero-from: #12294f;
+  --hero-to: #0f3a45;
+  --t1-rgb: 106 168 255;
+  --t2-rgb: 45 212 191;
+  --t3-rgb: 129 140 248;
+  --t4-rgb: 56 189 248;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 8% -6%, var(--bg-glow-1), transparent 70%),
+    radial-gradient(800px 520px at 100% 0%, var(--bg-glow-2), transparent 70%);
+  background-attachment: fixed;
+}
+::selection { background: rgb(var(--primary-rgb) / 0.25); }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--primary-rgb) / .3) transparent; }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--primary); }
+
+@layer components {
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    @apply rounded-2xl;
+  }
+  .card-hover { @apply transition duration-200; }
+  .card-hover:hover { border-color: rgb(var(--primary-rgb) / .5); transform: translateY(-2px); }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-transparent;
+  }
+  .btn-primary {
+    @apply btn;
+    color: var(--on-primary);
+    background: linear-gradient(135deg, var(--grad-to), var(--grad-from));
+    box-shadow: 0 8px 18px -8px rgb(var(--primary-rgb) / .7);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 10px 22px -8px rgb(var(--primary-rgb) / .8); }
+  .dark .btn-primary { color: #fff; }
+  .btn-ghost { @apply btn text-ink; background: var(--card-strong); border: 1px solid var(--border); }
+  .btn-ghost:hover:not(:disabled) { background: var(--hover); border-color: rgb(var(--primary-rgb) / .4); }
+  .btn-danger { @apply btn text-white bg-rose-600 hover:bg-rose-500; }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink transition duration-150 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50;
+    background: var(--card-strong); border: 1px solid var(--border);
+  }
+  .icon-btn:hover:not(:disabled) { background: var(--hover); border-color: rgb(var(--primary-rgb) / .4); }
+
+  /* small coloured action buttons used in tables */
+  .act { @apply inline-flex h-8 w-8 items-center justify-center rounded-lg transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+  .act-view { background: rgb(var(--t1-rgb) / .12); color: rgb(var(--t1-rgb)); }
+  .act-card { background: rgb(var(--t2-rgb) / .13); color: rgb(var(--t2-rgb)); }
+  .act-edit { background: rgb(var(--t4-rgb) / .14); color: rgb(var(--t4-rgb)); }
+  .act-del  { background: rgb(244 63 94 / .12); color: #e11d48; }
+  .act:hover { filter: brightness(.95); transform: translateY(-1px); }
+
+  .label { @apply mb-1.5 block text-xs font-semibold text-muted; }
+  .input {
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted placeholder:opacity-70 outline-none transition;
+    background: var(--input); border: 1px solid var(--border);
+  }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgb(var(--primary-rgb) / .15); }
+  .input-error { border-color: #e11d48 !important; }
+  .error-text { @apply mt-1 text-xs font-medium text-rose-600; }
+
+  .th { @apply whitespace-nowrap px-4 py-3.5 text-left text-xs font-bold text-muted; background: rgb(var(--primary-rgb) / .07); }
+  .th:first-child { border-top-left-radius: 14px; border-bottom-left-radius: 14px; }
+  .th:last-child { border-top-right-radius: 14px; border-bottom-right-radius: 14px; }
+  .td { @apply whitespace-nowrap px-4 py-3.5 text-sm; }
+  .row { @apply transition-colors; }
+  .row + .row > .td { border-top: 1px solid var(--border); }
+  .row:hover { background: var(--hover); }
+
+  .skeleton { @apply relative overflow-hidden rounded-lg; background: var(--hover); }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(128,128,128,.14), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+
+  /* page headings inside a page body */
+  .section-title { @apply text-base font-bold; }
+
+  /* sidebar */
+  .side-link {
+    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors;
+    color: rgba(255,255,255,.78);
+  }
+  .side-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .side-link[aria-current='page'] {
+    background: rgba(255,255,255,.2); color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 6px 14px -8px rgba(0,0,0,.35);
+  }
+
+  /* hero banner */
+  .hero {
+    background: linear-gradient(120deg, var(--hero-from), var(--hero-to));
+    border: 1px solid var(--border);
+    @apply relative overflow-hidden rounded-3xl;
+    box-shadow: var(--shadow);
+  }
+
+  /* tinted tiles (stat cards, quick actions) */
+  .tile { border: 1px solid rgb(var(--tone) / .22); background: linear-gradient(145deg, rgb(var(--tone) / .14), rgb(var(--tone) / .06)); }
+  .tone-1 { --tone: var(--t1-rgb); } .tone-2 { --tone: var(--t2-rgb); }
+  .tone-3 { --tone: var(--t3-rgb); } .tone-4 { --tone: var(--t4-rgb); }
+  .tile-icon { background: rgb(var(--tone) / .18); color: rgb(var(--tone)); }
+}
+
+.recharts-tooltip-cursor { fill: rgb(var(--primary-rgb) / .08); }
+
+/* =====================================================================
+   ID card  (portrait CR80: 54 x 85.6 mm). 1em inside the card = 1mm.
+   Always light because it is printed.
+   ===================================================================== */
+.idcard {
+  width: 54mm; height: 85.6mm; font-size: 1mm; line-height: 1.25;
+  background: #fff; color: #1d1640; border-radius: 3.2mm;
+  overflow: hidden; position: relative; flex-shrink: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  box-shadow: 0 10px 28px -10px rgba(60, 30, 150, .45), 0 0 0 .25mm rgba(110, 80, 200, .18);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid;
+}
+.idcard *, .idcard *::before, .idcard *::after { box-sizing: border-box; }
+.idcard-zoom { zoom: 2.1; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .idcard-zoom { zoom: 1 !important; }
+  .idcard { box-shadow: none; outline: .2mm solid #cfc6ee; }
+  .no-print { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+
+/* =====================================================================
+   EduSphere refinement: accessible, viewport-safe dialogs and gentle motion
+   Keeps the existing palette and theme tokens intact.
+   ===================================================================== */
+@keyframes edBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes edDialogIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes edPageIn {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ed-modal-layer { isolation: isolate; overscroll-behavior: contain; }
+.ed-modal-backdrop { animation: edBackdropIn .2s ease-out both; }
+.ed-modal-panel { animation: edDialogIn .28s cubic-bezier(.2,.75,.25,1) both; }
+.ed-modal-content { overscroll-behavior: contain; }
+.ed-modal-content form { padding-bottom: .15rem; }
+.ed-modal-content .label { display: block; margin-bottom: .45rem; }
+.ed-modal-content .input {
+  min-height: 2.8rem;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.ed-modal-content .input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgb(var(--primary-rgb) / .13);
+  outline: none;
+}
+.ed-modal-content .btn-primary, .ed-modal-content .btn-ghost { min-height: 2.65rem; }
+.ed-modal-content .error-text { margin-top: .35rem; }
+main { animation: edPageIn .32s ease-out both; }
+.row { transition: background-color .18s ease, transform .18s ease; }
+.row:hover { background-color: rgb(var(--primary-rgb) / .045); }
+.card { transition: box-shadow .22s ease, border-color .22s ease; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 640px) {
+  .ed-modal-layer { padding-top: 0; }
+  .ed-modal-panel { max-height: calc(100dvh - 2rem); border-radius: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-modal-backdrop, .ed-modal-panel, main { animation: none !important; }
+}
